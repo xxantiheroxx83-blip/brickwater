@@ -1,10 +1,10 @@
-# Brickwater
+# Grand Theft Doggo
 
 *A dog's life.* You are a coonhound in the city of Brickwater: follow scents, catch small game, get by on the streets and make friends with the people who live there.
 
 ## Download
 
-1. Get **BrickwaterLauncher.exe** from the [latest release](../../releases/latest). You need only that one file.
+1. Get **GrandTheftDoggoLauncher.exe** from the [latest release](../../releases/latest). You need only that one file.
 2. Start it and press **Install**.
 3. Press **Play**.
 
