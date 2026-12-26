@@ -1,4 +1,4 @@
-// Brickwater's launcher: one small program that fetches the game from GitHub, keeps it up to date and starts it.
+// Grand Theft Doggo's launcher: one small program that fetches the game from GitHub, keeps it up to date and starts it.
 // Built by build_launcher.ps1 with the C# compiler that comes with Windows (C# 5, .NET Framework 4.x), so players need to install nothing.
 //
 // How updates work: manifest.json on the newest release lists every file as a row of pieces. A piece is known by its SHA-256 and lives at a place in a pack
@@ -20,8 +20,8 @@ using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Brickwater Launcher")]
-[assembly: AssemblyProduct("Brickwater")]
+[assembly: AssemblyTitle("Grand Theft Doggo Launcher")]
+[assembly: AssemblyProduct("Grand Theft Doggo")]
 [assembly: AssemblyVersion("1.0.1.0")]
 
 class Piece { public string Hash; public int Size, Packed; public int Pack; public long At; }
@@ -176,7 +176,7 @@ class Window : Form {
     static readonly Color Ink = Color.FromArgb(244, 240, 230), Gold = Color.FromArgb(227, 200, 145), Dim = Color.FromArgb(180, 177, 166);
 
     public Window(Updater u) {
-        U = u; Text = "Brickwater"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.CenterScreen; DoubleBuffered = true; AutoScaleMode = AutoScaleMode.None;
+        U = u; Text = "Grand Theft Doggo"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.CenterScreen; DoubleBuffered = true; AutoScaleMode = AutoScaleMode.None;
         float k; using (var g = CreateGraphics()) k = g.DpiX / 96f; ClientSize = new Size((int)(960 * k), (int)(540 * k)); BackColor = Color.FromArgb(5, 8, 11);
         back = Load("back"); title = Load("title"); using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("icon")) if (s != null) Icon = new Icon(s);
         U.Tell = (s, p) => { line = s; part = p; Redraw(); }; Shown += (s, e) => Work(Look);
@@ -221,7 +221,7 @@ class Window : Form {
         if (back != null) g.DrawImage(back, 0, 0, w, h);
         using (var b = new LinearGradientBrush(new RectangleF(-1, 0, w * .75f + 3, h), Color.FromArgb(225, 5, 8, 11), Color.FromArgb(0, 5, 8, 11), LinearGradientMode.Horizontal)) g.FillRectangle(b, 0, 0, w * .75f, h);
         using (var b = new LinearGradientBrush(new RectangleF(0, h * .55f - 1, w, h * .45f + 2), Color.FromArgb(0, 5, 8, 11), Color.FromArgb(235, 5, 8, 11), LinearGradientMode.Vertical)) g.FillRectangle(b, 0, h * .55f, w, h * .45f);
-        if (title != null) g.DrawImage(title, 36 * u, 34 * u, 440 * u, 440 * u * title.Height / title.Width);
+        if (title != null) g.DrawImage(title, 42 * u, 30 * u, 385 * u, 385 * u * title.Height / title.Width);
         using (var big = new Font("Segoe UI Semibold", 21 * u, GraphicsUnit.Pixel)) using (var mid = new Font("Segoe UI", 15 * u, GraphicsUnit.Pixel)) using (var tiny = new Font("Segoe UI", 13 * u, GraphicsUnit.Pixel)) using (var ink = new SolidBrush(Ink)) using (var dim = new SolidBrush(Dim)) using (var gold = new SolidBrush(Gold)) {
             var center = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center }; float y = 462 * u;
             var notes = latest != null ? latest.Notes : have != null ? have.Notes : ""; if (notes != "" && !busy) { g.DrawString("New in this version", tiny, gold, 50 * u, 228 * u); g.DrawString(notes, mid, ink, new RectangleF(50 * u, 248 * u, 400 * u, 170 * u)); }
@@ -246,6 +246,7 @@ static class Program {
 
     [STAThread] static int Main(string[] a) {
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | (SecurityProtocolType)12288; ServicePointManager.DefaultConnectionLimit = 8;
+        // The folder keeps the first name of the game, so that installed copies are found and updated
         string home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Brickwater"), address = Address.Url; bool quiet = false, all = false;
         for (int i = 0; i < a.Length; i++) { if (a[i] == "-home") home = a[++i]; else if (a[i] == "-from") address = a[++i]; else if (a[i] == "-quiet") quiet = true; else if (a[i] == "-check") all = true; }
         var u = new Updater(home, address);
