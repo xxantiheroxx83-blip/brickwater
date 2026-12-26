@@ -22,7 +22,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("Brickwater Launcher")]
 [assembly: AssemblyProduct("Brickwater")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 class Piece { public string Hash; public int Size, Packed; public int Pack; public long At; }
 class Entry { public string Path; public long Size; public int[] Pieces; }
@@ -64,26 +64,31 @@ class Updater {
         var q = (HttpWebRequest)WebRequest.Create(u); q.UserAgent = "Brickwater-Launcher"; q.Timeout = 20000; q.ReadWriteTimeout = 30000; q.CachePolicy = new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore); return q;
     }
 
+    /// Connections sometimes go quiet halfway without ending. One that sends nothing for some seconds is dropped, and a new one goes on from the byte it had reached.
     byte[] Get(string url, long from, long length, int tries) {
+        var m = new MemoryStream(length > 0 ? (int)length : 1 << 16); var b = new byte[1 << 16];
         for (int n = 1; ; n++) {
+            long before = m.Length; bool quiet = false;
             try {
-                if (Stop) throw new Stopped();
-                var q = Ask(url); if (length > 0) q.AddRange(from, from + length - 1);
+                if (Stop) throw new Stopped(); if (length <= 0) m.SetLength(0);
+                var q = Ask(url); if (length > 0) q.AddRange(from + m.Length, from + length - 1);
+                int limit = n <= 3 ? 4000 : Math.Min(30000, 5000 * (n - 1)), last = Environment.TickCount;
+                using (new System.Threading.Timer(_ => { if (Stop || unchecked(Environment.TickCount - last) > limit) { quiet = true; q.Abort(); } }, null, 500, 500))
                 using (var r = (HttpWebResponse)q.GetResponse()) using (var s = r.GetResponseStream()) {
                     if (length > 0 && r.StatusCode != HttpStatusCode.PartialContent) throw new Exception("The server did not send the part that was asked for.");
-                    var m = new MemoryStream(length > 0 ? (int)length : 1 << 16); var b = new byte[1 << 16]; int k;
-                    while ((k = s.Read(b, 0, b.Length)) > 0) { if (Stop) throw new Stopped(); m.Write(b, 0, k); if (length > 0) Interlocked.Add(ref Fetched, k); }
-                    if (length > 0 && m.Length != length) throw new IOException("The connection was cut.");
+                    int k; while ((k = s.Read(b, 0, b.Length)) > 0) { last = Environment.TickCount; if (Stop) throw new Stopped(); if (length > 0 && m.Length + k > length) throw new IOException("The server sent too much."); m.Write(b, 0, k); if (length > 0) Interlocked.Add(ref Fetched, k); }
+                    if (length > 0 ? m.Length != length : r.ContentLength >= 0 && m.Length != r.ContentLength) throw new IOException("The connection was cut.");
                     return m.ToArray();
                 }
             } catch (Stopped) { throw; }
             catch (Exception e) {
+                if (Stop) throw new Stopped();
                 var w = e as WebException; var h = w == null ? null : w.Response as HttpWebResponse; if (h != null && h.StatusCode == HttpStatusCode.NotFound) throw new Exception("There is no version of the game to download yet.");
-                if (n >= tries) throw; for (int i = 0; i < 10 * n * n && !Stop; i++) Thread.Sleep(100);
+                if (length > 0 && m.Length > before) n = 0;      // it got further, so the patience starts anew
+                if (n >= tries) throw; if (!quiet) for (int i = 0; i < 10 * n * n && !Stop; i++) Thread.Sleep(100);
             }
         }
     }
-
     public static string Hash(byte[] b, int n) { using (var h = SHA256.Create()) return Hex(h.ComputeHash(b, 0, n)); }
     static string Hex(byte[] h) { var s = new StringBuilder(64); foreach (var x in h) s.Append(x.ToString("x2")); return s.ToString(); }
 
