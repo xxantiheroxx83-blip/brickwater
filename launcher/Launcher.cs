@@ -214,7 +214,7 @@ class Window : Form {
     protected override void OnPaint(PaintEventArgs e) {
         var g = e.Graphics; g.SmoothingMode = SmoothingMode.AntiAlias; g.InterpolationMode = InterpolationMode.HighQualityBicubic; g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit; int w = ClientSize.Width, h = ClientSize.Height; float u = h / 540f;
         if (back != null) g.DrawImage(back, 0, 0, w, h);
-        using (var b = new LinearGradientBrush(new Rectangle(0, 0, w, h), Color.FromArgb(225, 5, 8, 11), Color.FromArgb(0, 5, 8, 11), LinearGradientMode.Horizontal)) g.FillRectangle(b, 0, 0, w * .75f, h);
+        using (var b = new LinearGradientBrush(new RectangleF(-1, 0, w * .75f + 3, h), Color.FromArgb(225, 5, 8, 11), Color.FromArgb(0, 5, 8, 11), LinearGradientMode.Horizontal)) g.FillRectangle(b, 0, 0, w * .75f, h);
         using (var b = new LinearGradientBrush(new RectangleF(0, h * .55f - 1, w, h * .45f + 2), Color.FromArgb(0, 5, 8, 11), Color.FromArgb(235, 5, 8, 11), LinearGradientMode.Vertical)) g.FillRectangle(b, 0, h * .55f, w, h * .45f);
         if (title != null) g.DrawImage(title, 36 * u, 34 * u, 440 * u, 440 * u * title.Height / title.Width);
         using (var big = new Font("Segoe UI Semibold", 21 * u, GraphicsUnit.Pixel)) using (var mid = new Font("Segoe UI", 15 * u, GraphicsUnit.Pixel)) using (var tiny = new Font("Segoe UI", 13 * u, GraphicsUnit.Pixel)) using (var ink = new SolidBrush(Ink)) using (var dim = new SolidBrush(Dim)) using (var gold = new SolidBrush(Gold)) {
