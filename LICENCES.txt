@@ -19,6 +19,8 @@ The dog's movement is adapted from motion capture of a real dog:
 
 The player's dog: 3D model made with Tripo (https://www.tripo3d.ai), changed for this game: new pose, skeleton, teeth, hair and animation.
 
+Vanessa: face and clothes shaped after 3D models made with Tripo (https://www.tripo3d.ai), on a MetaHuman by Epic Games.
+
 Interface letters: Roboto, Copyright 2011 Google Inc., cut down and renamed for this game, under the Apache License 2.0, which stands at the end of this file.
 
 Letters: Alegreya and Alegreya Sans, under the SIL Open Font License 1.1, which follows.
