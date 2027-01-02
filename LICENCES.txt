@@ -21,6 +21,17 @@ The player's dog: 3D model made with Tripo (https://www.tripo3d.ai), changed for
 
 Vanessa: face and clothes shaped after 3D models made with Tripo (https://www.tripo3d.ai), on a MetaHuman by Epic Games.
 
+Cars and the people in the street: adapted from the assets of CARLA (https://carla.org), Copyright 2017 Computer Vision Center (CVC) at the Universitat Autonoma de Barcelona (UAB),
+  used under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Changed: makers' marks removed, trunks that open, lighter versions, our own movement, gestures and behaviour.
+
+Fighting movement of people: adapted from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu).
+  The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+Fight music: "Concrete Drop", made with Suno (https://suno.com) by the maker of this game on a paid plan, cut into a loop.
+
+City voices of Vanessa, Ray, Mia and Nico and some street sounds: Curbside coastal city sound pack 01, generated with an AI voice service and supplied by the maker of this game.
+
 Interface letters: Roboto, Copyright 2011 Google Inc., cut down and renamed for this game, under the Apache License 2.0, which stands at the end of this file.
 
 Letters: Alegreya and Alegreya Sans, under the SIL Open Font License 1.1, which follows.
